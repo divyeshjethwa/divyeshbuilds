@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Container } from "@/components/container";
 import { LogoMark, Wordmark } from "@/components/logo";
+import { ThemeMenu } from "@/components/theme-menu";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/content/site";
 
@@ -49,9 +50,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <ButtonLink href="#contact" size="sm">
-          Let&rsquo;s talk
-        </ButtonLink>
+        <div className="flex items-center gap-2">
+          <ThemeMenu />
+          <ButtonLink href="#contact" size="sm">
+            Let&rsquo;s talk
+          </ButtonLink>
+        </div>
       </Container>
     </header>
   );

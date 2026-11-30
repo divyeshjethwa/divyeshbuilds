@@ -1,5 +1,4 @@
 import { Wordmark } from "@/components/logo";
-import { ThemeSelect } from "@/components/theme-select";
 import { ButtonLink } from "@/components/ui/button";
 import { contactHref, site } from "@/content/site";
 
@@ -28,12 +27,9 @@ export function SiteFooter() {
     <footer className="border-t border-border py-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Wordmark className="text-[17px]" />
-        <div className="flex items-center gap-5 text-[13px] text-muted">
-          <span>
-            {site.city}, {site.year}
-          </span>
-          <ThemeSelect />
-        </div>
+        <span className="text-[13px] text-muted">
+          {site.city}, {site.year}
+        </span>
       </div>
     </footer>
   );
