@@ -60,4 +60,12 @@ export const experience: Role[] = [
     ],
     stack: ["Angular", "JavaScript", "HTML", "CSS"],
   },
+  {
+    company: "Mystro",
+    title: "Application Developer",
+    years: "2018",
+    summary: "Built customer-facing fintech features with AngularJS, PHP, MySQL and CSS.",
+    points: ["Built customer-facing fintech features with AngularJS, PHP, MySQL and CSS."],
+    stack: ["AngularJS", "PHP", "MySQL", "CSS"],
+  },
 ];
