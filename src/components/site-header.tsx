@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/container";
 import { LogoMark, Wordmark } from "@/components/logo";
@@ -26,14 +27,14 @@ export function SiteHeader() {
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          aria-label={`${site.brand}, back to top`}
+          aria-label={`${site.brand}, home`}
         >
           <LogoMark />
           <Wordmark />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-10 text-[15px]">
@@ -52,7 +53,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeMenu />
-          <ButtonLink href="#contact" size="sm">
+          <ButtonLink href="/#contact" size="sm">
             Let&rsquo;s talk
           </ButtonLink>
         </div>

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Accessibility, Activity, Apple, BrainCircuit, Command, Layers, Layers2, Type } from "lucide-react";
+import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Command, Layers, Layers2, Type } from "lucide-react";
 import { PhoneFrame } from "@/components/phone-frame";
 import { UptimeChart } from "@/components/uptime-chart";
-import { projects, type Project } from "@/content/projects";
+import Link from "next/link";
+import { allProjects, projects, type Project } from "@/content/projects";
 
 const card =
   "group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors";
@@ -99,9 +100,9 @@ export function Bento() {
   const { pulseops, eatandtrack, pocketui, glyph, memcore } = projects;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pt-16 pb-12 sm:pt-20 sm:pb-14">
+    <section id="highlights" aria-labelledby="highlights-title" className="scroll-mt-20 pt-16 pb-12 sm:pt-20 sm:pb-14">
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-        <h2 id="about-title" className="text-[2rem] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[2.6rem]">
+        <h2 id="highlights-title" className="text-[2rem] leading-[1.1] font-bold tracking-[-0.03em] sm:text-[2.6rem]">
           Frontend depth.
           <br />
           <span className="text-subtle">End-to-end ownership.</span>
@@ -229,6 +230,17 @@ export function Bento() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0f0f12] to-transparent" />
           </div>
         </ProjectCard>
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <Link
+          href="/projects"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-surface-2 px-5 text-sm font-medium transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          View all projects
+          <span className="text-subtle">· {allProjects.length}</span>
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </div>
     </section>
   );

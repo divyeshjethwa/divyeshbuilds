@@ -11,14 +11,15 @@ export const site = {
   year: 2026,
   remote: "Open to remote opportunities",
   yearsExperience: 7,
+  // Root-relative so they also work from /projects.
   nav: [
-    { label: "Work", href: "#work" },
-    { label: "Experience", href: "#experience" },
-    { label: "About", href: "#about" },
+    { label: "Work", href: "/#work" },
+    { label: "Experience", href: "/#experience" },
+    { label: "About", href: "/#about" },
   ],
   links: {
     // Leave empty to fall back to LinkedIn for the contact buttons.
-    email: "",
+    email: "divyesh.jeth@gmail.com",
     resume: "/resume.pdf",
     github: "https://github.com/divyeshjethwa",
     linkedin: "https://www.linkedin.com/in/divyeshjethwa",
