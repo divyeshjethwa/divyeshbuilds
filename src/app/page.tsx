@@ -15,8 +15,8 @@ export default function Home() {
         <Showcase />
         <TechStrip />
         <Bento />
-        <About />
         <Experience />
+        <About />
         <ContactCta />
       </Container>
     </main>
