@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/container";
 import { LogoMark, Wordmark } from "@/components/logo";
+import { CommandButton } from "@/components/command-palette";
 import { ThemeMenu } from "@/components/theme-menu";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/content/site";
@@ -52,6 +53,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <CommandButton />
           <ThemeMenu />
           <ButtonLink href="/#contact" size="sm">
             Let&rsquo;s talk

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Command, Layers, Layers2 } from "lucide-react";
+import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Layers, Layers2 } from "lucide-react";
+import { ShortcutTrigger } from "@/components/command-palette";
 import { PhoneFrame } from "@/components/phone-frame";
 import { UptimeChart } from "@/components/uptime-chart";
 import Link from "next/link";
@@ -166,17 +167,7 @@ export function Bento() {
             </p>
           </div>
           <div className="mt-auto flex flex-wrap items-center gap-6 px-6 pt-6 pb-7 sm:px-7">
-            <div className="flex items-center gap-3">
-              <span className="flex gap-2" aria-hidden>
-                <kbd className="grid size-10 place-items-center rounded-lg border border-border bg-surface-2 font-sans">
-                  <Command className="size-4" />
-                </kbd>
-                <kbd className="grid size-10 place-items-center rounded-lg border border-border bg-surface-2 font-sans text-[15px]">
-                  K
-                </kbd>
-              </span>
-              <span className="text-[15px]">Keyboard shortcuts</span>
-            </div>
+            <ShortcutTrigger />
             <span className="hidden h-10 w-px bg-border sm:block" aria-hidden />
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-full border border-border bg-surface-2" aria-hidden>
