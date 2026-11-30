@@ -17,9 +17,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Short enough to read in a browser tab; the tagline lives in the description.
+const homeTitle = `${site.fullName} · Frontend Engineer`;
+
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: homeTitle,
     template: `%s · ${site.brand}`,
   },
   description: site.description,
@@ -27,12 +30,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.brand,
-    title: `${site.name} — ${site.tagline}`,
+    title: homeTitle,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
+    title: homeTitle,
     description: site.description,
   },
 };

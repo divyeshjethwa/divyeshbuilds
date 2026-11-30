@@ -17,6 +17,19 @@ export type Project = {
   /** Address shown in the showcase browser bar. */
   displayUrl: string;
   badge?: string;
+  /** Case-study page at /projects/[slug]. */
+  caseStudy?: CaseStudy;
+};
+
+export type CaseStudy = {
+  tagline: string;
+  kind: string;
+  problem: string;
+  how: string;
+  decisions: string;
+  stack: string[];
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
 };
 
 export const projects = {
@@ -36,6 +49,18 @@ export const projects = {
     href: "https://pocketui.netlify.app/",
     displayUrl: "pocketui.netlify.app",
     badge: "New",
+    caseStudy: {
+      tagline: "A React Native component library that feels native on iOS, Android and the web.",
+      kind: "Personal project",
+      problem:
+        "Building the same controls three times for three platforms is slow, and the versions drift apart. One component set should feel right everywhere.",
+      how: "Eleven components share one TypeScript codebase, including form controls, menus, popovers and data tables. Light and dark design tokens drive the theme, and every component is documented in an interactive Storybook with accessibility checks and responsive previews.",
+      decisions:
+        "APIs are typed and documented with JSDoc, so editors explain each prop. Jest and React Native Testing Library cover behaviour, and GitHub Actions with Netlify redeploy the Storybook on every merge to main.",
+      stack: ["React Native", "Expo", "TypeScript", "React Native Web", "Storybook", "Jest"],
+      primary: { label: "View Storybook", href: "https://pocketui.netlify.app/" },
+      secondary: { label: "Code", href: "https://github.com/divyeshjethwa/pocket-ui" },
+    },
   },
   pulseops: {
     slug: "pulseops",
@@ -52,6 +77,18 @@ export const projects = {
     },
     href: "https://pulseops-monitoring.netlify.app/",
     displayUrl: "pulseops-monitoring.netlify.app",
+    caseStudy: {
+      tagline: "Website and API monitoring. Know when a service goes down.",
+      kind: "Personal project",
+      problem:
+        "Independent developers need one place to see whether their websites and APIs are up, and to hear about it the moment one isn’t.",
+      how: "Scheduled HTTP checks run for each monitor. The results build 24-hour, 7-day and 30-day uptime history, latency charts and an incident timeline, and email alerts go out when a service goes down or recovers.",
+      decisions:
+        "PostgreSQL transactions and row-level locking keep incident records consistent when checks overlap. Alerts go through an outbox, with Redis queue diagnostics so failed jobs can be inspected and retried by hand.",
+      stack: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "Netlify Functions"],
+      primary: { label: "View deployment", href: "https://pulseops-monitoring.netlify.app/" },
+      secondary: { label: "Code", href: "https://github.com/divyeshjethwa/pulseops" },
+    },
   },
   eatandtrack: {
     slug: "eatandtrack",
@@ -66,6 +103,17 @@ export const projects = {
     links: { live: "https://eatandtrack.netlify.app/" },
     href: "https://eatandtrack.netlify.app/",
     displayUrl: "eatandtrack.netlify.app",
+    caseStudy: {
+      tagline: "Log meals, track macros and strength training, and build habits that stick.",
+      kind: "Personal project",
+      problem:
+        "Most nutrition apps are slow to log in and stop at calories. I wanted one fast app for meals, macros and lifting.",
+      how: "It started as a React Native app with Expo, then I rebuilt it in SwiftUI to feel properly native, keeping the existing Supabase backend. Five Deno edge functions power the AI features with Gemini.",
+      decisions:
+        "Food search moved from the server to on-device filtering over a curated catalog of about 220 foods, so it’s instant, and searches with no results are logged to guide what gets added next. Per-user daily limits and Gemini model fallbacks keep it within free-tier quotas.",
+      stack: ["SwiftUI", "Swift", "React Native", "Supabase", "Deno", "Gemini API"],
+      primary: { label: "Try the web version", href: "https://eatandtrack.netlify.app/" },
+    },
   },
   glyph: {
     slug: "glyph-field",
@@ -96,6 +144,17 @@ export const projects = {
     href: "https://github.com/divyeshjethwa/memcore",
     displayUrl: "github.com/divyeshjethwa/memcore",
     badge: "Open source",
+    caseStudy: {
+      tagline: "Long-term memory for AI coding assistants, kept on your machine.",
+      kind: "Open source",
+      problem:
+        "AI assistants forget project knowledge between sessions, and most memory tools need a cloud service or API keys.",
+      how: "MemCore is an MCP server any compatible assistant can connect to. It saves, searches and retrieves memories, each stored in SQLite under its own project.",
+      decisions:
+        "Every update keeps the previous version, and old versions can be restored without erasing the history. It runs fully offline, with no subscriptions and no API keys.",
+      stack: ["TypeScript", "SQLite", "MCP", "Node.js"],
+      primary: { label: "View on GitHub", href: "https://github.com/divyeshjethwa/memcore" },
+    },
   },
 } satisfies Record<string, Project>;
 
@@ -110,6 +169,16 @@ export const allProjects: Project[] = [
   projects.glyph,
   projects.memcore,
 ];
+
+/** Projects with a case-study page, in reading order. */
+export const caseStudies = allProjects.filter(
+  (p): p is Project & { caseStudy: CaseStudy } => Boolean(p.caseStudy),
+);
+
+/** Where a project links inside the site: its case study, else its own href. */
+export function projectPath(p: Project) {
+  return p.caseStudy ? `/projects/${p.slug}` : p.href;
+}
 
 export const platformLabels: Record<Platform, string> = {
   web: "Web",

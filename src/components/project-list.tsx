@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { allProjects, platformLabels, type Platform } from "@/content/projects";
@@ -61,7 +62,18 @@ export function ProjectList() {
               className={`grid gap-2 border-b border-border py-5 md:items-center md:gap-6 ${cols}`}
             >
               <span className="text-sm text-subtle">{p.year}</span>
-              <h2 className="text-[17px] font-semibold tracking-tight">{p.name}</h2>
+              <h2 className="text-[17px] font-semibold tracking-tight">
+                {p.caseStudy ? (
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="inline-flex items-center gap-1 rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {p.name}
+                  </Link>
+                ) : (
+                  p.name
+                )}
+              </h2>
               <p className="text-[15px] leading-snug text-muted">{p.short}</p>
               <ul className="flex flex-wrap gap-1.5" aria-label={`${p.name} tech`}>
                 {p.stack.map((tech) => (

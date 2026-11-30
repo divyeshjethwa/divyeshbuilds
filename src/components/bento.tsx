@@ -4,7 +4,7 @@ import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Command, Laye
 import { PhoneFrame } from "@/components/phone-frame";
 import { UptimeChart } from "@/components/uptime-chart";
 import Link from "next/link";
-import { allProjects, projects, type Project } from "@/content/projects";
+import { allProjects, projectPath, projects, type Project } from "@/content/projects";
 
 const card =
   "group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors";
@@ -51,16 +51,14 @@ function ProjectCard({
   children: ReactNode;
 }) {
   return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      href={projectPath(project)}
       aria-label={`${project.name}: ${project.summary}`}
       className={`${linkCard} ${className}`}
     >
       <CardHead project={project} icon={icon} />
       {children}
-    </a>
+    </Link>
   );
 }
 
