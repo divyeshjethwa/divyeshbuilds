@@ -1,0 +1,30 @@
+export const site = {
+  brand: "divyesh.builds",
+  name: "Divyesh",
+  fullName: "Divyesh Jethwa",
+  tagline: "Thoughtful interfaces. Reliable engineering.",
+  description:
+    "Software engineer with 7+ years of experience building web and mobile products. Frontend depth, end-to-end ownership.",
+  availability: "Available for frontend & full-stack roles",
+  location: "Bengaluru, India",
+  city: "Bengaluru",
+  year: 2026,
+  remote: "Open to remote opportunities",
+  yearsExperience: 7,
+  nav: [
+    { label: "Work", href: "#work" },
+    { label: "Experience", href: "#experience" },
+    { label: "About", href: "#about" },
+  ],
+  links: {
+    // Leave empty to fall back to LinkedIn for the contact buttons.
+    email: "",
+    resume: "/resume.pdf",
+    github: "https://github.com/divyeshjethwa",
+    linkedin: "https://www.linkedin.com/in/divyeshjethwa",
+  },
+} as const;
+
+export const contactHref = site.links.email
+  ? `mailto:${site.links.email}`
+  : site.links.linkedin;

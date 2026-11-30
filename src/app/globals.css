@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Class-based dark mode so next-themes can drive it (System / Light / Dark). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Light is the base; .dark overrides.
+ * Colours sampled from the divyesh.builds mockup.
+ */
+:root {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --foreground: #0a0a0a;
+  --muted: #52525b;
+  --subtle: #a1a1aa;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+}
+
+.dark {
+  --background: #000000;
+  --surface: #0b0b0d;
+  --surface-2: #131316;
+  --border: #222226;
+  --border-strong: #2e2e33;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
+  --accent: #3b82f6;
+  --accent-soft: #172554;
+  --success: #22c55e;
+  --success-soft: #052e16;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
