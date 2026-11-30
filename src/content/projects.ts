@@ -10,6 +10,8 @@ export type Project = {
   year: string;
   stack: string[];
   links: { live?: string; code?: string };
+  /** Shown in place of links when there are none. */
+  linkNote?: string;
   /** Where the bento card links to. */
   href: string;
   /** Address shown in the showcase browser bar. */
@@ -74,8 +76,10 @@ export const projects = {
     platform: "web",
     year: "2026",
     stack: ["Next.js", "TypeScript", "Canvas API"],
-    links: { live: "https://divyeshj.tech" },
-    href: "https://divyeshj.tech",
+    // Its old host is offline; relink once it's redeployed.
+    links: {},
+    linkNote: "Relaunching soon",
+    href: "/projects",
     displayUrl: "divyeshj.tech",
     badge: "Canvas",
   },

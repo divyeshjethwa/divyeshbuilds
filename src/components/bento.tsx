@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Command, Layers, Layers2, Type } from "lucide-react";
+import { Accessibility, Activity, ArrowRight, Apple, BrainCircuit, Command, Layers, Layers2 } from "lucide-react";
 import { PhoneFrame } from "@/components/phone-frame";
 import { UptimeChart } from "@/components/uptime-chart";
 import Link from "next/link";
@@ -97,7 +97,7 @@ function ScreenshotArt({
 }
 
 export function Bento() {
-  const { pulseops, eatandtrack, pocketui, glyph, memcore } = projects;
+  const { pulseops, eatandtrack, pocketui, memcore } = projects;
 
   return (
     <section id="highlights" aria-labelledby="highlights-title" className="scroll-mt-20 pt-16 pb-12 sm:pt-20 sm:pb-14">
@@ -193,23 +193,11 @@ export function Bento() {
           </div>
         </div>
 
-        {/* Row 3: smaller builds */}
-        <ProjectCard
-          project={glyph}
-          icon={<Type className={iconClass} strokeWidth={1.75} />}
-          className="h-[17rem] lg:col-span-6"
-        >
-          <ScreenshotArt
-            src="/projects/glyph-field/02-swirl.webp"
-            alt="Glyph Field letters swirling around the cursor"
-            zoom={1.15} x={6} y={8}
-          />
-        </ProjectCard>
-
+        {/* Row 3 */}
         <ProjectCard
           project={memcore}
           icon={<BrainCircuit className={iconClass} strokeWidth={1.75} />}
-          className="h-[17rem] lg:col-span-6"
+          className="h-[17rem] lg:col-span-12"
         >
           <div className="relative mx-6 mt-5 flex-1 overflow-hidden rounded-t-lg border border-b-0 border-white/10 bg-[#0f0f12] px-4 py-3.5 font-mono text-[12px] leading-6 text-white/80 sm:mx-7">
             <div>

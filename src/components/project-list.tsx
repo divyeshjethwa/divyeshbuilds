@@ -96,7 +96,7 @@ export function ProjectList() {
                     Code <ArrowUpRight className="size-3.5" aria-hidden />
                   </a>
                 )}
-                {!p.links.live && !p.links.code && <span className="text-subtle">In progress</span>}
+                {!p.links.live && !p.links.code && <span className="text-subtle">{p.linkNote ?? "Links coming soon"}</span>}
               </span>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import {
   Activity,
+  Apple,
   Bell,
   BellRing,
   Ellipsis,
@@ -9,7 +10,6 @@ import {
   Monitor,
   Plus,
   Settings,
-  Type,
 } from "lucide-react";
 import { UptimeChart } from "@/components/uptime-chart";
 
@@ -26,7 +26,7 @@ const nav = [
 const monitors = [
   { name: "Portfolio", url: "https://divyeshbuilds.netlify.app", icon: Globe, ms: 238 },
   { name: "PocketUI", url: "https://pocketui.netlify.app", icon: Layers, ms: 312 },
-  { name: "Glyph Field", url: "https://divyeshj.tech", icon: Type, ms: 147 },
+  { name: "EatAndTrack", url: "https://eatandtrack.netlify.app", icon: Apple, ms: 147 },
 ];
 
 function Card({ className = "", children }: { className?: string; children: React.ReactNode }) {
