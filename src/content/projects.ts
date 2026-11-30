@@ -60,9 +60,10 @@ export const projects = {
     platform: "ios",
     year: "2026",
     stack: ["SwiftUI", "Supabase", "Deno"],
-    links: {},
-    href: "https://github.com/divyeshjethwa",
-    displayUrl: "EatAndTrack · iOS",
+    // The live site is the React Native web build; the SwiftUI app is iOS only.
+    links: { live: "https://eatandtrack.netlify.app/" },
+    href: "https://eatandtrack.netlify.app/",
+    displayUrl: "eatandtrack.netlify.app",
   },
   glyph: {
     slug: "glyph-field",
