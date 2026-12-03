@@ -85,6 +85,21 @@ export function ProjectScreen({ slug, priority = false }: { slug: string; priori
     );
   }
 
+  if (slug === "portfolio-assistant") {
+    return (
+      <div className="relative aspect-[1000/572] w-full">
+        <Image
+          src="/projects/portfolio-assistant/chat-dark.jpg"
+          alt="The portfolio homepage with the chat open, answering a question about PocketUI"
+          fill
+          sizes="(min-width: 1152px) 1100px, 100vw"
+          className="object-cover object-top-left"
+          priority={priority}
+        />
+      </div>
+    );
+  }
+
   if (slug === "eatandtrack") {
     return (
       <div className="relative flex aspect-[1000/572] w-full items-center justify-center gap-[4%] overflow-hidden bg-[radial-gradient(ellipse_at_center,#1b1730_0%,#0b0b0d_70%)] pt-[6%]">

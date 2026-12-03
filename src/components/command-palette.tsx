@@ -22,12 +22,14 @@ import {
   FolderKanban,
   House,
   Mail,
+  MessageCircle,
   Monitor,
   Moon,
   Search,
   Sun,
   User,
 } from "lucide-react";
+import { openChat } from "@/components/chat/chat-widget";
 import { caseStudies } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -53,6 +55,7 @@ type Action =
   | { type: "go"; href: string }
   | { type: "open"; href: string }
   | { type: "theme"; value: "light" | "dark" | "system" }
+  | { type: "chat" }
   | { type: "copy-email" };
 
 type Item = {
@@ -77,6 +80,7 @@ const baseItems: Item[] = [
   { id: "home", group: "Go to", label: "Home", icon: House, keywords: "start top", action: { type: "go", href: "/" } },
   { id: "experience", group: "Go to", label: "Experience", icon: Briefcase, keywords: "jobs work history roles", action: { type: "go", href: "/#experience" } },
   { id: "about", group: "Go to", label: "About me", icon: User, keywords: "bio photos personal", action: { type: "go", href: "/#about" } },
+  { id: "ask", group: "Contact", label: `Ask about ${site.name}`, icon: MessageCircle, keywords: "chat ai assistant chatbot question", action: { type: "chat" } },
   { id: "copy-email", group: "Contact", label: "Copy email address", icon: Mail, keywords: `${site.links.email} mail contact hire`, action: { type: "copy-email" } },
   { id: "resume", group: "Contact", label: "Open résumé", icon: FileText, keywords: "resume cv pdf", action: { type: "open", href: site.links.resume } },
   { id: "github", group: "Contact", label: "GitHub", icon: ArrowUpRight, keywords: "code repos", action: { type: "open", href: site.links.github } },
@@ -154,6 +158,10 @@ export function CommandPalette() {
       case "open":
         close();
         window.open(action.href, "_blank", "noopener,noreferrer");
+        break;
+      case "chat":
+        close();
+        openChat();
         break;
       case "theme":
         setTheme(action.value);

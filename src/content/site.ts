@@ -1,4 +1,5 @@
 export const site = {
+  url: "https://divyeshbuilds.netlify.app",
   brand: "divyesh.builds",
   name: "Divyesh",
   fullName: "Divyesh Jethwa",
@@ -9,7 +10,8 @@ export const site = {
   location: "Bengaluru, India",
   city: "Bengaluru",
   year: 2026,
-  remote: "Open to remote opportunities",
+  // Shown after the location in the hero, so "on-site" means Bengaluru.
+  remote: "Open to remote or on-site roles",
   yearsExperience: 7,
   // Root-relative so they also work from /projects.
   nav: [

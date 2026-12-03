@@ -6,12 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval": "node --env-file=.env.local --no-warnings --import ./evals/loader.mjs evals/run.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "next-themes": "^0.4.6",
+    "openai": "^7.66.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "simple-icons": "^16.39.0"

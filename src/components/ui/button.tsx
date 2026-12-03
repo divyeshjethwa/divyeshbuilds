@@ -17,6 +17,16 @@ const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-[15px]",
 };
 
+export function Button({
+  variant = "primary",
+  size = "md",
+  className = "",
+  type = "button",
+  ...props
+}: ComponentProps<"button"> & { variant?: Variant; size?: Size }) {
+  return <button type={type} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props} />;
+}
+
 export function ButtonLink({
   variant = "primary",
   size = "md",

@@ -28,11 +28,40 @@ export type CaseStudy = {
   how: string;
   decisions: string;
   stack: string[];
-  primary: { label: string; href: string };
+  /** opensChat: the button opens the chat instead of following href. */
+  primary: { label: string; href: string; opensChat?: boolean };
   secondary?: { label: string; href: string };
 };
 
 export const projects = {
+  assistant: {
+    slug: "portfolio-assistant",
+    name: "Portfolio Assistant",
+    summary: "An AI chatbot on this site that answers questions about my work from my real content.",
+    short: "AI chatbot that answers questions about my work.",
+    platform: "web",
+    year: "2026",
+    stack: ["Next.js", "TypeScript", "LLM"],
+    links: {
+      live: "https://divyeshbuilds.netlify.app/",
+      code: "https://github.com/divyeshjethwa/divyeshbuilds",
+    },
+    href: "/projects/portfolio-assistant",
+    displayUrl: "divyeshbuilds.netlify.app",
+    badge: "AI",
+    caseStudy: {
+      tagline: "Ask about my work and get an answer from my real content.",
+      kind: "Personal project",
+      problem:
+        "Recruiters have little time and specific questions. A chatbot can answer them quickly, but only if it sticks to the facts.",
+      how: "The chat window sends the conversation to a Next.js server route. The route adds my rules and the same content this site is built from, then asks gpt-oss-120b, an open AI model running on Groq. The answer appears as it’s written.",
+      decisions:
+        "My content is small enough to send with every question, so it needs no vector database. The API key stays on the server, each visitor has a question limit, and replies are never inserted as HTML. An eval script checks facts, follow-up questions, invented claims and trick prompts. The model sits behind a small adapter, so I can switch providers.",
+      stack: ["Next.js", "React", "TypeScript", "Groq API", "Netlify Blobs"],
+      primary: { label: "Try it", href: "/", opensChat: true },
+      secondary: { label: "Code", href: "https://github.com/divyeshjethwa/divyeshbuilds" },
+    },
+  },
   pocketui: {
     slug: "pocketui",
     name: "PocketUI",
@@ -163,6 +192,7 @@ export const showcase = [projects.pulseops, projects.pocketui, projects.eatandtr
 
 /** Every project, newest first, for the /projects page. */
 export const allProjects: Project[] = [
+  projects.assistant,
   projects.pocketui,
   projects.pulseops,
   projects.eatandtrack,

@@ -16,7 +16,7 @@ export const experience: Role[] = [
     summary:
       "Led a staged React Native chat rebuild and shipped WhatsApp calling across the client UI and Node.js workflow.",
     points: [
-      "Built a full-stack WhatsApp calling proof of concept with Twilio, then extended the Node.js workflow and client UI to tell WhatsApp and standard calls apart, and shipped it.",
+      "Built a full-stack WhatsApp calling proof of concept with Twilio, then extended the Node.js workflow and React Native client UI to tell WhatsApp and standard calls apart, and shipped it.",
       "Led the staged chat rebuild, from core messaging to templates, attachments, notifications and search, with reusable components for mobile and desktop.",
       "Built contact workflows and permission-based user administration, and lifted chat’s Lighthouse performance score from 79 to 85 with code splitting and lazy loading.",
     ],

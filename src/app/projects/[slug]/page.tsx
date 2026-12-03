@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { OpenChatButton } from "@/components/chat/open-chat-button";
 import { Container } from "@/components/container";
 import { BrowserFrame, MemcoreTerminal, ProjectScreen } from "@/components/project-visual";
 import { ButtonLink } from "@/components/ui/button";
@@ -67,10 +68,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             </span>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <ButtonLink href={cs.primary.href} target="_blank" rel="noreferrer">
-              {cs.primary.label}
-              <ArrowUpRight className="size-4" aria-hidden />
-            </ButtonLink>
+            {cs.primary.opensChat ? (
+              <OpenChatButton label={cs.primary.label} />
+            ) : (
+              <ButtonLink href={cs.primary.href} target="_blank" rel="noreferrer">
+                {cs.primary.label}
+                <ArrowUpRight className="size-4" aria-hidden />
+              </ButtonLink>
+            )}
             {cs.secondary && (
               <ButtonLink href={cs.secondary.href} target="_blank" rel="noreferrer" variant="secondary">
                 {cs.secondary.label}

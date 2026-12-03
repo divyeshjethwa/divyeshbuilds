@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { CommandPalette } from "@/components/command-palette";
 import { Container } from "@/components/container";
 import { SiteFooter } from "@/components/site-footer";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Container>
             <SiteFooter />
           </Container>
+          <ChatWidget />
           <CommandPalette />
         </ThemeProvider>
       </body>
