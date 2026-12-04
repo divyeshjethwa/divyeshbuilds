@@ -1,5 +1,10 @@
 const WORD_LIMIT = 130;
-const numbers = (text) => text.match(/\d+(?:\.\d+)?/g) ?? [];
+const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** Numbers in a text, with number words ("Eleven") counted as digits. */
+const numbers = (text) => [
+  ...(text.match(/\d+(?:\.\d+)?/g) ?? []),
+  ...(text.match(new RegExp(`\\b(${words.join("|")})\\b`, "gi")) ?? []).map((w) => String(words.indexOf(w.toLowerCase()))),
+];
 const urls = (text) => (text.match(/https?:\/\/[^\s<>*`)\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?"'’”]+$/, "").replace(/\/$/, ""));
 
 /** Returns the reasons an answer fails; empty means it passes. */
