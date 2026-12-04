@@ -132,7 +132,7 @@ export function ChatWidget() {
         onClick={show}
         aria-haspopup="dialog"
         aria-label="Ask about me"
-        className={`fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-3.5 text-[15px] font-medium text-background shadow-[0_10px_30px_-8px_rgb(0_0_0/0.5)] ring-1 ring-background/30 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:right-6 sm:bottom-6 sm:px-5 ${open ? "invisible" : ""}`}
+        className={`fixed left-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-3.5 text-[15px] font-medium text-background shadow-[0_10px_30px_-8px_rgb(0_0_0/0.5)] ring-1 ring-background/30 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:left-6 sm:bottom-6 sm:px-5 ${open ? "invisible" : ""}`}
       >
         <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden />
         <span className="hidden sm:inline">Ask about me</span>
@@ -149,7 +149,7 @@ export function ChatWidget() {
             dialog.current?.close();
           }
         }}
-        className="fixed inset-x-0 top-[var(--chat-top,0px)] bottom-auto z-[55] m-0 h-[var(--chat-height,100dvh)] max-h-none w-full max-w-none flex-col overflow-hidden bg-surface p-0 text-foreground open:flex sm:top-auto sm:right-6 sm:bottom-6 sm:left-auto sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[25rem] sm:rounded-2xl sm:border sm:border-border sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]"
+        className="fixed inset-x-0 top-[var(--chat-top,0px)] bottom-auto z-[55] m-0 h-[var(--chat-height,100dvh)] max-h-none w-full max-w-none flex-col overflow-hidden bg-surface p-0 text-foreground open:flex sm:top-auto sm:left-6 sm:bottom-6 sm:right-auto sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[25rem] sm:rounded-2xl sm:border sm:border-border sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]"
       >
         <header className="flex items-center gap-1 border-b border-border py-3 pr-3 pl-4">
           <div className="min-w-0 flex-1">
